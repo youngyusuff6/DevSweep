@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+.env
+.env.*
+*.log
+scanner-fixture-tests.exe
+*-fixture-tests.pdb
+.vscode/
+.idea/
+PROGRESS.md

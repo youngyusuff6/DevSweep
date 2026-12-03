@@ -1,0 +1,20 @@
+[package]
+name = "devsweep"
+version = "0.1.0"
+description = "Offline Windows disk analyzer and cleanup tool for developers"
+authors = ["Abdulhameed Yusuff"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "devsweep_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell"] }
