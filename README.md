@@ -4,9 +4,7 @@
 
 Built by **[Abdulhameed Yusuff](https://github.com/youngyusuff6)**.
 
-> **Project status:** Active development. The scanner and initial cleanup flows work in code and fixture tests; a packaged release and full desktop acceptance test are still pending. See the [roadmap](PLAN.md).
-
-## What it does today
+## Features
 
 - Detects Windows drives and reports total and free space.
 - **Quick Scan** looks for known caches and generated project folders verified by an adjacent manifest. It reports size, risk, consequences, and restoration guidance. Discovery is bounded; deeply nested projects may be missed.
@@ -25,11 +23,11 @@ DevSweep never deletes anything during a scan. It skips junctions and symbolic l
 | `composer.json` | `vendor` |
 | `pyproject.toml` or `requirements.txt` | `.venv` |
 
-Quick Scan also checks known npm, pip, and Cargo download cache locations. It does not assume every folder with one of these names is disposable; project folders require the neighboring manifest. More ecosystems and managed cleanup adapters are on the roadmap.
+Quick Scan also checks known npm, pip, and Cargo download cache locations. It does not assume every folder with one of these names is disposable; project folders require the neighboring manifest.
 
 ## Download for Windows
 
-**[Open DevSweep releases](https://github.com/youngyusuff6/DevSweep/releases)** to download a Windows installer once a release is published. There is no verified published installer yet; the link offers a download after the first release is built, tested, and published.
+**[Download DevSweep for Windows](https://github.com/youngyusuff6/DevSweep/releases)** from the latest published release. Open **Assets** and choose the Windows installer; GitHub's automatic “Source code” archives are not installers.
 
 Release tags such as `v0.1.0` trigger the [Windows release workflow](.github/workflows/release.yml). It builds the app and attaches the NSIS installer to a **draft** GitHub release. After testing the installer, publish that draft to make the download available to everyone.
 
@@ -69,7 +67,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 npm.cmd run tauri build
 ```
 
-The final command compiles the frontend and Rust application, then packages an NSIS installer. Look under `src-tauri/target/release/bundle/nsis/` for the installer and `src-tauri/target/release/` for the executable. The installer has not yet been verified in a release build.
+The final command compiles the frontend and Rust application, then packages an NSIS installer. Look under `src-tauri/target/release/bundle/nsis/` for the installer and `src-tauri/target/release/` for the executable.
 
 To build a draft release on GitHub after the repository is pushed:
 
@@ -88,7 +86,7 @@ Vite builds the React interface into `dist/`. Tauri embeds that interface in a R
 
 Quick Scan identifies generated folders by location and project context, then checks their identity and descendants again before a move. Packaged assets such as images inside verified `node_modules` are allowed; sensitive files such as `.env`, credentials, databases, and reparse points block cleanup. Personal files require review. Full Scan file deletion requires a scan-issued file identity and a fresh native confirmation; permanent deletion additionally requires typing the exact filename in the app.
 
-Sizes are logical file lengths, which may differ from allocated disk usage. Hard links, sparse files, and compression can affect storage estimates. NTFS MFT scanning, duplicate detection, application management, history, and a complete installer are planned but not complete.
+Sizes are logical file lengths, which may differ from allocated disk usage. Hard links, sparse files, and compression can affect storage estimates.
 
 ## Repository layout
 
